@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario de adviento</title>
+<style>
+  :root { --noche: #14183a; --ocaso: #5b3a7a; --brasa: #f0a35e; --torre: #0d1030; --luz: #f6d27a; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: var(--noche); overflow: hidden; }
+
+  .escena {
+    position: fixed; inset: 0;
+    background: linear-gradient(to top, var(--brasa) 0%, var(--ocaso) 45%, var(--noche) 100%);
+  }
+  .escena svg { width: 100%; height: 100%; display: block; }
+
+  .estrella { fill: #fff; animation: brillo 3.5s ease-in-out infinite; }
+  @keyframes brillo { 50% { opacity: .25; } }
+
+  /* Puerta: enlace al calendario */
+  .puerta { cursor: pointer; outline: none; }
+  .hoja {
+    fill: #6b4423; stroke: #3d2412; stroke-width: 1.5;
+    transition: transform .7s cubic-bezier(.3, .7, .2, 1);
+    transform-box: fill-box;
+  }
+  .hoja.izq { transform-origin: left center; }
+  .hoja.der { transform-origin: right center; }
+  .puerta:hover .hoja,
+  .puerta:focus-visible .hoja { transform: scaleX(.1); }
+  .puerta:focus-visible .marco { stroke: #fff; stroke-width: 3; }
+  .marco { fill: none; stroke: #3d2412; stroke-width: 3; }
+
+.letrero-texto { font-family: "Mouse Memoirs", Georgia, serif; fill: #f8e7c4; text-anchor: middle; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .estrella { animation: none; }
+    .hoja { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="escena">
+  <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice" role="img"
+       aria-label="Castillo de cuento al atardecer con las puertas cerradas">
+    <g>
+      <circle class="estrella" cx="120" cy="90"  r="2"   style="animation-delay:0s"/>
+      <circle class="estrella" cx="300" cy="60"  r="1.6" style="animation-delay:.8s"/>
+      <circle class="estrella" cx="470" cy="130" r="2"   style="animation-delay:1.6s"/>
+      <circle class="estrella" cx="700" cy="70"  r="1.8" style="animation-delay:.4s"/>
+      <circle class="estrella" cx="860" cy="140" r="2"   style="animation-delay:2.2s"/>
+      <circle class="estrella" cx="940" cy="50"  r="1.5" style="animation-delay:1.2s"/>
+    </g>
+
+    <g fill="#0d1030">
+      <!-- terreno y muralla -->
+      <rect x="0" y="520" width="1000" height="80"/>
+      <rect x="300" y="400" width="400" height="140"/>
+      <!-- torre central -->
+      <rect x="420" y="250" width="160" height="190"/>
+      <polygon points="410,250 500,95 590,250"/>
+      <rect x="499" y="70" width="2" height="30"/>
+      <polygon points="501,70 530,80 501,90"/>
+      <!-- torres laterales -->
+      <rect x="330" y="320" width="60" height="150"/>
+      <polygon points="322,320 360,215 398,320"/>
+      <rect x="610" y="320" width="60" height="150"/>
+      <polygon points="602,320 640,215 678,320"/>
+      <!-- torres exteriores -->
+      <rect x="235" y="410" width="50" height="110"/>
+      <polygon points="229,410 260,340 291,410"/>
+      <rect x="715" y="410" width="50" height="110"/>
+      <polygon points="709,410 740,340 771,410"/>
+    </g>
+
+    <!-- ventanas encendidas -->
+    <g fill="#f6d27a">
+      <rect x="352" y="360" width="16" height="28" rx="8"/>
+      <rect x="632" y="360" width="16" height="28" rx="8"/>
+      <rect x="252" y="440" width="16" height="26" rx="8"/>
+      <rect x="732" y="440" width="16" height="26" rx="8"/>
+      <rect x="450" y="262" width="14" height="24" rx="7"/>
+      <rect x="536" y="262" width="14" height="24" rx="7"/>
+    </g>
+
+    <!-- letrero -->
+    <g>
+      <rect x="470" y="288" width="60" height="0" />
+      <rect x="395" y="300" width="210" height="56" rx="6" fill="#4a2c14" stroke="#2a190b" stroke-width="2"/>
+      <text class="letrero-texto" x="500" y="324" font-size="18" font-weight="bold">Bienvenida Mireia</text>
+      <text class="letrero-texto" x="500" y="344" font-size="12.5">a tu calendario de adviento</text>
+    </g>
+
+    <!-- puerta -->
+    <a class="puerta" href="calendario.html" aria-label="Abrir el calendario de adviento">
+      <path d="M465 520 V470 A35 35 0 0 1 535 470 V520 Z" fill="url(#luzInterior)"/>
+      <defs>
+        <linearGradient id="luzInterior" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#ffe9a8"/>
+          <stop offset="1" stop-color="#f0a35e"/>
+        </linearGradient>
+      </defs>
+      <path class="hoja izq" d="M465 520 V470 A35 35 0 0 1 500 435 V520 Z"/>
+      <path class="hoja der" d="M500 435 A35 35 0 0 1 535 470 V520 H500 Z"/>
+      <path class="marco" d="M465 520 V470 A35 35 0 0 1 535 470 V520"/>
+    </a>
+  </svg>
+</div>
+</body>
+</html>
