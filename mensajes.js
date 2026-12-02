@@ -10,7 +10,7 @@ const MODO_PRUEBA = false;
 const MENSAJES = [
   `Primer dia de esta locura que te he organizado, no se como saldra pero bueno. Quien nos diria que una estafa iba a hacer algo tan grande. Te amo cariño`,
   `Siempre supe que tu ibas a ser la persona que me iba acompañar el resto de mi vida`,
-  `No se cuando leeras esto dado que tienes Totana, solo decirte que sonrias, que esa carita no te la tiene que apagar nada ni nadie`,
+  `El tenerte entre mis brazos es la mejor sensación del mundo, solo decirte que sonrias, que esa carita no te la tiene que apagar nada ni nadie`,
   `Pienso todo lo que hemos vivido y puedo decir que si Madrid nos demostro que nos queriamos, Edimburgo me enseño que tu eras la persona con la que tanto habia soñado`,
   `Te juro que me quedaria embobado todo el dia mirandote y viendo el pedazo de mujer que tengo a mi lado`,
   `Tu, que eres esa persona que me divierto con ella como si fuera un mejor amigo, defenderia como a un hermano y amaria como dos amantes`,
